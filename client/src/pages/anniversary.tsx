@@ -45,7 +45,7 @@ export default function Anniversary() {
 
   return (
     <div className="min-h-screen bg-black text-center relative overflow-x-hidden">
-      <div className="hearts fixed top-0 left-0 w-full h-full overflow-hidden -z-10"></div>
+      <div className="hearts fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0"></div>
 
       <style>{`
         @keyframes float {
@@ -55,7 +55,7 @@ export default function Anniversary() {
       `}</style>
 
       <h1
-        className="mt-16 text-5xl md:text-6xl font-bold text-center"
+        className="mt-16 text-5xl md:text-6xl font-bold text-center relative z-10"
         style={{
           fontFamily: "'Dancing Script', cursive",
           color: "#ff69b4",
@@ -67,7 +67,7 @@ export default function Anniversary() {
       </h1>
 
       <div
-        className="w-[85%] mx-auto my-6 text-lg md:text-xl leading-relaxed p-5 rounded-2xl font-semibold"
+        className="w-[85%] mx-auto my-6 text-lg md:text-xl leading-relaxed p-5 rounded-2xl font-semibold relative z-10"
         style={{
           fontFamily: "'Patrick Hand', cursive",
           color: "#d8b4f8",
@@ -111,11 +111,12 @@ export default function Anniversary() {
         <br />– your one and only Fundi 💋
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-4">
+      <div className="mt-6 flex flex-col items-center gap-4 relative z-10">
         <audio
           ref={audioRef}
           src={audioFile}
           loop
+          autoPlay
           className="w-[80%] max-w-[600px] rounded-2xl"
           style={{
             boxShadow: "0 0 15px rgba(78, 33, 115, 0.4)",
@@ -137,7 +138,7 @@ export default function Anniversary() {
       </div>
 
       <footer
-        className="mt-12 italic pb-12"
+        className="mt-12 italic pb-12 relative z-10"
         style={{
           color: "#ffb6c1",
           textShadow: "0 0 8px rgba(0,0,0,0.3)",
