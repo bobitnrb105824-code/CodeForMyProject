@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import audioFile from "@assets/Jux - Nisiulizwe (Official Audio) [Visualizer]_1762610333061.mp3";
 
 export default function Anniversary() {
