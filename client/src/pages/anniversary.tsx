@@ -12,14 +12,15 @@ export default function Anniversary() {
     for (let i = 0; i < 20; i++) {
       const heart = document.createElement("div");
       heart.classList.add("heart");
-      heart.innerHTML = "💙";
+      heart.innerHTML = "♥";
       heart.style.position = "absolute";
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.animationDuration = 5 + Math.random() * 5 + "s";
-      heart.style.fontSize = 20 + Math.random() * 30 + "px";
+      heart.style.fontSize = 30 + Math.random() * 40 + "px";
       heart.style.color = "#89CFF0";
       heart.style.animation = "float 8s infinite ease-in";
       heart.style.opacity = "0.9";
+      heart.style.animationDelay = Math.random() * 5 + "s";
       heartsContainer.appendChild(heart);
     }
 
