@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 1st Anniversary 💖</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---- BODY ---- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Quicksand", sans-serif;
+      background: #000000; /* Black background */
+      color: #d8b4f8; /* Light purple body text */
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ---- HEADING ---- */
+    h1 {
+      margin-top: 60px;
+      font-size: 3em;
+      font-family: "Dancing Script", cursive;
+      color: #ff69b4; /* Hot pink */
+      text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+    }
+
+    /* ---- PARAGRAPH ---- */
+    p {
+      width: 85%;
+      margin: 25px auto;
+      font-size: 1.2em;
+      line-height: 1.7em;
+      color: #d8b4f8; /* Light purple */
+      background: rgba(255, 255, 255, 0.05); /* Subtle transparent block */
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    /* ---- FLOATING HEARTS ---- */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      color: #89CFF0; /* Baby blue */
+      animation: float 8s infinite ease-in;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* ---- YOUTUBE IFRAME ---- */
+    iframe {
+      margin-top: 25px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 600px;
+      height: 315px;
+      border: none;
+      box-shadow: 0 0 15px rgba(78, 33, 115, 0.4);
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      margin-top: 50px;
+      font-style: italic;
+      color: #ffb6c1; /* Soft pink */
+      padding-bottom: 50px;
+      text-shadow: 0 0 8px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts"></div>
+
+  <h1>Happy 1st Anniversary 💖</h1>
+
+  <p>
+    Happy 1st Anniversary msupa wangu 💖<br /><br />
+    Melvin my love... Its been 1 year and 10 months and 9 days since we met and out of those, 1 year of officially dating (yes nahesabu adi hours), time flies... and just a reminder that you’re still stuck with me. 😂<br /><br />
+    Every moment with you has been a blessing and I’m so grateful to have you in my life and I wouldn’t trade it for anything else in the world. It’s a treasure.<br /><br />
+    I love everything about you, your joyful and funny nature, your personality, your kindness, caring and loving heart and of course your handsomeness which is a huge bonus. 😜<br /><br />
+    Here's to many more years of happiness, making memories and cherished moments together!<br /><br />
+    Cheers to the journey we begun together 🥂 ml who still hasn’t learned that im always right na haskii maneno, Love you anyway! you’re very special to me (I mean mentally 😂). I could go on and on......<br /><br />
+    I know you’re smiling like crazy ju ya hizi mistari 😁<br /><br />
+    I love you a lot 😘💖<br />
+    – your one and only Fundi 💋
+  </p>
+
+  <!-- YouTube Embed (autoplay "Nisulizwe" by Juma Jux) -->
+  <iframe
+    src="https://www.youtube.com/embed/T4nZ9Lq4jRU?autoplay=1&mute=0"
+    allow="autoplay; encrypted-media"
+  ></iframe>
+
+  <footer>💞 With love, from Fundi to Melvin 💞</footer>
+
+  <script>
+    const heartsContainer = document.querySelector(".hearts");
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💙";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+      heart.style.fontSize = 20 + Math.random() * 30 + "px";
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
