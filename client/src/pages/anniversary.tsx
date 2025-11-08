@@ -17,10 +17,12 @@ export default function Anniversary() {
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.animationDuration = 5 + Math.random() * 5 + "s";
       heart.style.fontSize = 30 + Math.random() * 40 + "px";
-      heart.style.color = "#89CFF0";
+      heart.style.color = "#00BFFF";
       heart.style.animation = "float 8s infinite ease-in";
       heart.style.opacity = "0.9";
       heart.style.animationDelay = Math.random() * 5 + "s";
+      heart.style.textShadow = "0 0 20px #00BFFF, 0 0 30px #00BFFF, 0 0 40px #00BFFF";
+      heart.style.filter = "drop-shadow(0 0 10px #00BFFF)";
       heartsContainer.appendChild(heart);
     }
 
