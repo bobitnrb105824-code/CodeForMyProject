@@ -20,7 +20,6 @@ export default function Anniversary() {
       heart.style.animation = "float 8s infinite ease-in";
       heart.style.opacity = "0.9";
       heart.style.animationDelay = Math.random() * 5 + "s";
-      heart.style.filter = "drop-shadow(0 0 15px rgba(0, 191, 255, 0.8))";
       heartsContainer.appendChild(heart);
     }
 
