@@ -66,8 +66,9 @@ export default function Anniversary() {
       </h1>
 
       <div
-        className="w-[85%] mx-auto my-6 text-lg md:text-xl leading-relaxed p-5 rounded-2xl"
+        className="w-[85%] mx-auto my-6 text-lg md:text-xl leading-relaxed p-5 rounded-2xl font-semibold"
         style={{
+          fontFamily: "'Patrick Hand', cursive",
           color: "#d8b4f8",
           background: "rgba(255, 255, 255, 0.05)",
           boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
