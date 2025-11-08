@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import audioFile from "@assets/Jux - Nisiulizwe (Official Audio) [Visualizer]_1762610333061.mp3";
 
 export default function Anniversary() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [showOverlay, setShowOverlay] = useState(true);
 
   useEffect(() => {
     const heartsContainer = document.querySelector(".hearts");
@@ -21,17 +22,35 @@ export default function Anniversary() {
       heart.style.animationDelay = Math.random() * 5 + "s";
       heartsContainer.appendChild(heart);
     }
+  }, []);
 
+  const handleEnter = () => {
+    setShowOverlay(false);
     if (audioRef.current) {
       audioRef.current.currentTime = 25;
-      audioRef.current.play().catch(() => {
-        console.log("Autoplay blocked, user interaction required");
-      });
+      audioRef.current.play();
     }
-  }, []);
+  };
 
   return (
     <div className="min-h-screen bg-black text-center relative overflow-x-hidden">
+      {showOverlay && (
+        <div className="fixed inset-0 bg-black z-50 flex items-center justify-center">
+          <button
+            onClick={handleEnter}
+            className="text-6xl px-12 py-6 rounded-2xl font-bold transition-transform hover:scale-110 active:scale-95"
+            style={{
+              background: "linear-gradient(135deg, #ff69b4, #d8b4f8)",
+              color: "#000",
+              boxShadow: "0 0 30px rgba(255, 105, 180, 0.6)",
+            }}
+            data-testid="button-enter"
+          >
+            clicky 😊⏸
+          </button>
+        </div>
+      )}
+
       <div className="hearts fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0"></div>
 
       <style>{`
