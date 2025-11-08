@@ -3,8 +3,6 @@ import audioFile from "@assets/Jux - Nisiulizwe (Official Audio) [Visualizer]_17
 
 export default function Anniversary() {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [startTime, setStartTime] = useState("0");
 
   useEffect(() => {
     const heartsContainer = document.querySelector(".hearts");
@@ -27,33 +25,10 @@ export default function Anniversary() {
     if (audioRef.current) {
       audioRef.current.currentTime = 25;
       audioRef.current.play().catch(() => {
-        setIsPlaying(false);
+        console.log("Autoplay blocked, user interaction required");
       });
-      setIsPlaying(true);
     }
   }, []);
-
-  const togglePlay = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const handleSetStartTime = () => {
-    if (audioRef.current) {
-      const timeInSeconds = parseFloat(startTime) || 0;
-      audioRef.current.currentTime = timeInSeconds;
-      audioRef.current.play().catch(() => {
-        setIsPlaying(false);
-      });
-      setIsPlaying(true);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-black text-center relative overflow-x-hidden">
@@ -136,43 +111,6 @@ export default function Anniversary() {
           controls
           data-testid="audio-player"
         />
-        <div className="flex gap-3 items-center flex-wrap justify-center">
-          <button
-            onClick={togglePlay}
-            className="px-6 py-2 rounded-lg text-white font-medium"
-            style={{
-              background: "#ff69b4",
-              boxShadow: "0 0 10px rgba(255, 105, 180, 0.5)",
-            }}
-            data-testid="button-toggle-music"
-          >
-            {isPlaying ? "Pause Music" : "Play Music"}
-          </button>
-          <div className="flex gap-2 items-center">
-            <input
-              type="number"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-              placeholder="Seconds"
-              className="w-24 px-3 py-2 rounded-lg text-black"
-              style={{
-                background: "#d8b4f8",
-              }}
-              data-testid="input-start-time"
-            />
-            <button
-              onClick={handleSetStartTime}
-              className="px-4 py-2 rounded-lg text-white font-medium"
-              style={{
-                background: "#89CFF0",
-                boxShadow: "0 0 10px rgba(137, 207, 240, 0.5)",
-              }}
-              data-testid="button-set-start-time"
-            >
-              Start From
-            </button>
-          </div>
-        </div>
       </div>
 
       <footer
