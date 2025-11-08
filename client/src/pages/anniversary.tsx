@@ -25,6 +25,7 @@ export default function Anniversary() {
     }
 
     if (audioRef.current) {
+      audioRef.current.currentTime = 25;
       audioRef.current.play().catch(() => {
         setIsPlaying(false);
       });
